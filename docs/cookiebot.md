@@ -4,7 +4,7 @@ The shared page layout loads Cookiebot's auto-blocking script before other head 
 
 ## Domain group IDs
 
-GitHub Pages preview uses the current preview ID configured in `src/config/cookiebot.ts`. Local development and builds omit Cookiebot when no ID is configured; this also omits the live Cookie Declaration from the cookie policy page. Local development does not load Cookiebot by default because the current account rejects `localhost`; set `PUBLIC_COOKIEBOT_CBID` locally after authorizing that hostname to test the CMP there.
+The GitHub Pages workflow reads `PUBLIC_COOKIEBOT_CBID` and `PUBLIC_COOKIEBOT_REQUIRED` from repository Actions variables and passes them into the build. When no ID is configured, the preview hostname falls back to the preview ID in `src/config/cookiebot.ts`; local development and other builds omit Cookiebot, including the live Cookie Declaration on the cookie policy page. Local development does not load Cookiebot by default because the current account rejects `localhost`; set `PUBLIC_COOKIEBOT_CBID` locally after authorizing that hostname to test the CMP there.
 
 Production deployments should set `PUBLIC_COOKIEBOT_CBID` to the client's Cookiebot domain group ID and `PUBLIC_COOKIEBOT_REQUIRED=true` in the build environment. The required flag makes a production build fail if the ID is missing, while allowing local build verification without Cookiebot.
 

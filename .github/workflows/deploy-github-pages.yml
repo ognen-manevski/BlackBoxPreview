@@ -35,6 +35,8 @@ jobs:
         run: npm run build
         env:
           DEPLOY_TARGET: github
+          PUBLIC_COOKIEBOT_CBID: ${{ vars.PUBLIC_COOKIEBOT_CBID }}
+          PUBLIC_COOKIEBOT_REQUIRED: ${{ vars.PUBLIC_COOKIEBOT_REQUIRED }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

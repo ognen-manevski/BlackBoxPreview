@@ -15,7 +15,6 @@ import placeholderSvg from "../../../assets/vectors/illustrations/totems/totem-3
   <canvas
     aria-label={content.ariaLabel}
     data-error-label={content.errorLabel}
-    tabindex="0"
   ></canvas>
   <div class="totem-model-viewer__loading" data-model-loading>
     <div
@@ -90,11 +89,6 @@ import placeholderSvg from "../../../assets/vectors/illustrations/totems/totem-3
     width: auto;
     height: 100%;
     max-width: 100%;
-  }
-
-  .totem-model-viewer canvas:focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: -2px;
   }
 
   .totem-model-viewer__status {

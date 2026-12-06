@@ -49,7 +49,7 @@ export const commonTranslations: Localized<CommonTranslations> = {
     share: { label: 'Share:', nativeShare: 'Share' },
     footer: {
       description: "Practical digital technology built for real-world business operations.",
-      contact: 'Contact', phone: 'Phone', email: 'Email', office: 'Office', officeAddress: 'St. Klenoec 61/10, 1000 Skopje, N. Macedonia',
+      contact: 'Contact', phone: 'Phone', email: 'Email', office: 'Office', officeAddress: 'St. Petar Pop Arsov 13, 1000 Skopje, N. Macedonia',
       mapTitle: 'BlackBox Solutions office location', navigationAriaLabel: 'Footer navigation', legal: 'Legal', legalAriaLabel: 'Legal links',
       terms: 'Terms of Use', cookiePolicy: 'Cookie Policy', privacyPolicy: 'Privacy Policy',
       company: 'Company', about: 'About Us', contactLink: 'Contact', faq: 'FAQ', bookDemo: 'Book a Demo', newsletter: 'Subscribe to our newsletter', demoNote: 'Easy application, free of charge',
@@ -96,7 +96,7 @@ export const commonTranslations: Localized<CommonTranslations> = {
     share: { label: 'Сподели:', nativeShare: 'Сподели' },
     footer: {
       description: "Практична дигитална технологија создадена за реалните потреби на бизнисот.",
-      contact: 'Контакт', phone: 'Телефон', email: 'Е-пошта', office: 'Канцеларија', officeAddress: 'ул. Кленоец 61/10, 1000 Скопје, С. Македонија',
+      contact: 'Контакт', phone: 'Телефон', email: 'Е-пошта', office: 'Канцеларија', officeAddress: 'ул. Петар Поп Арсов 13, 1000 Скопје, С. Македонија',
       mapTitle: 'Локација на канцеларијата на BlackBox Solutions', navigationAriaLabel: 'Навигација во подножјето', legal: "ПРАВНИ ИНФОРМАЦИИ", legalAriaLabel: 'Правни линкови',
       terms: 'Услови за користење', cookiePolicy: 'Политика за колачиња', privacyPolicy: 'Политика за приватност',
       company: 'Компанија', about: 'За нас', contactLink: 'Контакт', faq: "Чести прашања", bookDemo: "ПОБАРАЈТЕ ДЕМО", newsletter: "Пријави се за новости од BlackBox", demoNote: "Бесплатно, без обврска.",

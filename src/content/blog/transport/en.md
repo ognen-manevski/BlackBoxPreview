@@ -6,7 +6,7 @@ coverAlt: "Transportation — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-09-19
+publishedAt: 2026-09-19
 lang: en
 translationKey: transport
 draft: false

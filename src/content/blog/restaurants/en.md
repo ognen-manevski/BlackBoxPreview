@@ -6,7 +6,7 @@ coverAlt: "Restaurants — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2021-01-10
+publishedAt: 2026-01-10
 lang: en
 translationKey: restaurants
 draft: false

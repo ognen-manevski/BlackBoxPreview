@@ -4,7 +4,7 @@ description: "Управувајте со спортски сали и обје�
 cover: "./cover.webp"
 coverAlt: "NeoSlide digital signage во спортски објект"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-11-30
 lang: mk
 translationKey: sports-events
 draft: false

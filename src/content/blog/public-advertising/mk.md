@@ -4,7 +4,7 @@ description: "Спроведувајте впечатливи кампањи н�
 cover: "./cover.webp"
 coverAlt: "NeoSlide дисплеј за јавно огласување"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-01
 lang: mk
 translationKey: public-advertising
 draft: false

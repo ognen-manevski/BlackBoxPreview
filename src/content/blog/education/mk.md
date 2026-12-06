@@ -4,7 +4,7 @@ description: "Споделувајте распореди, новости, на�
 cover: "./cover.webp"
 coverAlt: "Дигитални екрани со NeoSlide во образовна установа"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-03
 lang: mk
 translationKey: education
 draft: false

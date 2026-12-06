@@ -4,7 +4,7 @@ description: "Run high-impact campaigns across digital billboards, street furnit
 cover: "./cover.webp"
 coverAlt: "NeoSlide display used for public advertising"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-01
 lang: en
 translationKey: public-advertising
 draft: false

@@ -6,7 +6,7 @@ coverAlt: "Малопродажба — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-10-18
+publishedAt: 2026-10-18
 lang: mk
 translationKey: retail
 draft: false

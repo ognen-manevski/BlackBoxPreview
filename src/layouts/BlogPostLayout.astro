@@ -64,7 +64,7 @@ const collectionLabel = post.collection === 'blog' ? labels.blog : labels.news;
         <div class="blog-post__main">
           <header class="blog-post__header" style={`view-transition-name: ${imageTransitionName}`}>
             <div class="blog-post__header-media" data-progressive-host aria-hidden="true">
-              <ProgressiveImage src={data.cover}><Image class="blog-post__header-image" src={data.cover} alt="" widths={getResponsiveImageWidths(data.cover)} width={getImageOutputWidth(data.cover)} sizes="(max-width: 48rem) 100vw, 70vw" /></ProgressiveImage>
+              <ProgressiveImage src={data.cover}><Image class="blog-post__header-image" src={data.cover} alt="" widths={getResponsiveImageWidths(data.cover)} width={getImageOutputWidth(data.cover)} sizes="(max-width: 48rem) 100vw, 70vw" loading="eager" fetchpriority="high" decoding="async" /></ProgressiveImage>
             </div>
             <div class="blog-post__header-content">
               <h1 class="blog-post__title">{data.title}</h1>

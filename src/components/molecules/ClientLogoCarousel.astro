@@ -11,12 +11,17 @@ const { items, ariaLabel } = Astro.props as Props;
 const loopingItems = [...items, ...items];
 ---
 
-<div class="logo-carousel" aria-label={ariaLabel}>
+<div class="logo-carousel" role="region" aria-label={ariaLabel}>
   <div class="logo-carousel__viewport">
-    <div class="logo-carousel__track" aria-hidden="true">
+    <div class="logo-carousel__track">
       {loopingItems.map((item, index) => (
-        <div class="logo-carousel__item" style={`--logo-index: ${index};`}>
-          <ClientLogoCell name={item.name} href={item.href} src={item.src} loading={index < items.length ? 'eager' : 'lazy'} />
+        <div
+          class="logo-carousel__item"
+          style={`--logo-index: ${index};`}
+          aria-hidden={index >= items.length ? 'true' : undefined}
+          inert={index >= items.length}
+        >
+          <ClientLogoCell name={item.name} href={item.href} src={item.src} loading="lazy" />
         </div>
       ))}
     </div>

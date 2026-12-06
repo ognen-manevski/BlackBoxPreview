@@ -16,7 +16,7 @@ const partnerGridCells = Array.from({ length: 12 }, (_, index) => {
       name: partner.name,
       href: partner.href,
       src: partner.src,
-      loading: index < 6 ? 'eager' : 'lazy',
+      loading: 'lazy',
     },
     ariaLabel: partner.name,
   };

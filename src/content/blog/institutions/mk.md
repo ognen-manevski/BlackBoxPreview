@@ -6,7 +6,7 @@ coverAlt: "Финансии, правни институции и осигури
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-09-12
+publishedAt: 2026-09-12
 lang: mk
 translationKey: institutions
 draft: false

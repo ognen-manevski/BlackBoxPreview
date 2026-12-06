@@ -87,7 +87,7 @@ This policy is regularly re-evaluated and, where necessary, changed and suppleme
 For any questions or requests regarding your personal data, please contact us at:
 
 Black Box Solutions LTD Skopje  
-Address: St. Klenoec 61/10, 1000 Skopje, North Macedonia  
+Address: St. Petar Pop Arsov 13, 1000 Skopje, N. Macedonia
 Email: contact@blackboxsolutions.mk  
 Phone: +389 75 444 908
 

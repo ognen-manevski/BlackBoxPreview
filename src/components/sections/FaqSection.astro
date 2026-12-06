@@ -24,7 +24,7 @@ const { content, lang } = Astro.props;
       </p>
     </header>
 
-    <div class="faq__list" role="list" aria-label={content.listAriaLabel}>
+    <div class="faq__list" role="group" aria-label={content.listAriaLabel}>
       {content.items.map((item, index) => (
         <details class="faq-item u-border-interactive" open={index === 0}>
           <summary class="faq-item__summary">

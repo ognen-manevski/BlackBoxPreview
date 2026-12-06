@@ -6,7 +6,7 @@ coverAlt: "Хотели — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2021-01-09
+publishedAt: 2026-01-09
 lang: mk
 translationKey: hotels
 draft: false

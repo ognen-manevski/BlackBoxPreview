@@ -62,7 +62,6 @@ const optimizedLivePerformancePoster = await getOptimizedImageUrl(livePerformanc
         <article
           class="vs-consulting__card"
           style={`--vs-card-z:${index + 1};`}
-          tabindex="0"
         >
           <div class="vs-consulting__card-media" data-progressive-host="relative">
             {index === 2 ? (
@@ -373,11 +372,6 @@ const optimizedLivePerformancePoster = await getOptimizedImageUrl(livePerformanc
     color: var(--text-secondary);
     font-size: var(--text-base);
     line-height: 1.6;
-  }
-
-  .vs-consulting__card:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--color-brand) 65%, white 35%);
-    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

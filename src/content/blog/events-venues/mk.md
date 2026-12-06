@@ -4,7 +4,7 @@ description: "Информирајте ги посетителите со акт
 cover: "./cover.webp"
 coverAlt: "Дигитални екрани со NeoSlide во простор за настани"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-02
 lang: mk
 translationKey: events-venues
 draft: false

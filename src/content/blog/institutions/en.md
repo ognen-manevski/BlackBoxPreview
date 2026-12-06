@@ -6,7 +6,7 @@ coverAlt: "Institutions — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-09-12
+publishedAt: 2026-09-12
 lang: en
 translationKey: institutions
 draft: false

@@ -13,13 +13,19 @@ interface Props {
 const { content, cards, lang } = Astro.props;
 const illustrationMarkup = lang === 'mk'
     ? howItWorksIllustration
+        .replace('translate(182.1 0)', 'translate(167.7 0)')
+        .replace('translate(286.3 0)', 'translate(253.2 0)')
+        .replace('translate(427.3 0)', 'translate(390.6 0)')
         .replace('Cloud Management', 'Управување со')
         .replace('Dashboard', 'дисплеи')
         .replace('Playlists &amp; Display Groups', 'Плејлисти и групи на дисплеи')
         .replace('· Images', '· Слики')
         .replace('· Video', '· Видео')
-        .replace('· Templates', '· Шаблони')
         .replace('· Weather', '· Време')
+        .replace('· Custom integration screens', '· Екрани интегрирани со системи')
+        .replace('· Arrivals &amp; Departures', '· Пристигнувања и поаѓања')
+        .replace('· YouTube video', '· YouTube видео')
+        .replace('· Clock', '· Часовник')
         .replace('Large Format', 'Голем формат')
         .replace('Cluster A', 'Кластер A')
         .replace('Standard Displays', 'Стандардни дисплеи')

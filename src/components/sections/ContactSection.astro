@@ -9,8 +9,11 @@ import { getOptimizedImageUrl } from '../../utils/images';
 import type { HomePageContent } from '../../i18n/pages/home';
 import { commonTranslations } from '../../i18n/common';
 import { getLocaleFromUrl, getLocalizedPath, getTranslations } from '../../i18n/utils';
-interface Props { content: HomePageContent['contact']; }
-const { content } = Astro.props;
+interface Props {
+  content: HomePageContent['contact'];
+  serviceInterest?: string;
+}
+const { content, serviceInterest } = Astro.props;
 const optimizedPoster = await getOptimizedImageUrl(gradient1DarkPoster, 1600);
 const common = getTranslations(commonTranslations, getLocaleFromUrl(Astro.url));
 const privacyHref = getLocalizedPath('/privacy-policy/', getLocaleFromUrl(Astro.url));
@@ -23,11 +26,12 @@ const privacyHref = getLocalizedPath('/privacy-policy/', getLocaleFromUrl(Astro.
     loop
     muted
     playsinline
-    preload="metadata"
+    data-defer-video
+    preload="none"
     poster={optimizedPoster}
     aria-hidden="true"
   >
-    <source src={`${import.meta.env.BASE_URL}videos/gradients/dark/base-gradient-1.mp4`} type="video/mp4" media="(min-width: 641px)" />
+    <source data-deferred-src={`${import.meta.env.BASE_URL}videos/gradients/dark/base-gradient-1.mp4`} data-deferred-media="(min-width: 641px)" type="video/mp4" />
   </video>
   <div class="contact__bg-overlay" aria-hidden="true"></div>
 
@@ -78,7 +82,7 @@ const privacyHref = getLocalizedPath('/privacy-policy/', getLocaleFromUrl(Astro.
       </div>
     </div>
 
-    <ContactForm content={content} />
+    <ContactForm content={content} serviceInterest={serviceInterest} />
   </div>
 </section>
 

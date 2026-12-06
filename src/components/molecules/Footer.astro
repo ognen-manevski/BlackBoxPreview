@@ -11,7 +11,8 @@ import ContactDetailItem from '../atoms/ContactDetailItem.astro';
 import { commonTranslations } from '../../i18n/common';
 import { getLocalizedPath, getTranslations } from '../../i18n/utils';
 import type { Lang } from '../../i18n/types';
-import mapsDark from '../../assets/images/maps-ss/maps-dark.jpg';
+import mapsDarkEn from '../../assets/images/maps-ss/maps-dark-en.jpg';
+import mapsDarkMk from '../../assets/images/maps-ss/maps-dark-mk.jpg';
 import openInNewIconRaw from '../../assets/vectors/icons/material/custom/open_in_new-600w.svg?raw';
 import smLinkedInRaw from '../../assets/vectors/icons/sm-icons/sm_linkedin.svg?raw';
 import smInstagramRaw from '../../assets/vectors/icons/sm-icons/sm_ig.svg?raw';
@@ -22,7 +23,8 @@ const { lang } = Astro.props;
 const common = getTranslations(commonTranslations, lang);
 const t = common.footer;
 const href = (path: string) => getLocalizedPath(path, lang);
-const mapsUrl = 'https://maps.google.com/maps?q=Klenoec+61,+Skopje,+Macedonia';
+const mapsDark = lang === 'mk' ? mapsDarkMk : mapsDarkEn;
+const mapsUrl = 'https://maps.app.goo.gl/f2haGd893bcgLjKP8';
 const openInNewIcon = openInNewIconRaw.replace('fill="#1f1f1f"', 'fill="currentColor"').replace('<svg ', '<svg class="btn__arrow" width="18" height="18" ');
 const linkedInIcon = smLinkedInRaw.replace('<svg ', '<svg class="footer__social-icon" ');
 const instagramIcon = smInstagramRaw.replace('<svg ', '<svg class="footer__social-icon" ');
@@ -76,7 +78,7 @@ const facebookIcon = smFacebookRaw.replace('<svg ', '<svg class="footer__social-
             </li>
           </ul>
 
-          <a class="footer__map u-border-interactive" data-progressive-host href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={t.mapTitle}>
+          <a class="footer__map u-border-interactive" data-progressive-host href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.openInMaps}: ${t.mapTitle}`}>
             <ProgressiveImage src={mapsDark}>
               <Image
                 class="footer__map-img"
@@ -122,6 +124,7 @@ const facebookIcon = smFacebookRaw.replace('<svg ', '<svg class="footer__social-
             <p class="footer__col-head">{common.navigation.services}</p>
             <ul>
               <li><a href={href('/services/neoslide/')}>{common.navigation.serviceLinks.digitalSignage}</a></li>
+              <li><a href={href('/services/electronic-shelf-labels/')}>{common.navigation.displayLinks.shelfLabels}</a></li>
               <li><a href={href('/services/video-streaming/')}>{common.navigation.serviceLinks.videoStreaming}</a></li>
               <li><a href={href('/services/software-development/')}>{common.navigation.serviceLinks.softwareDevelopment}</a></li>
             </ul>
@@ -131,7 +134,6 @@ const facebookIcon = smFacebookRaw.replace('<svg ', '<svg class="footer__social-
             <ul>
               <li><a href={href('/digital-signage-displays/totems/')}>{common.navigation.displayLinks.totems}</a></li>
               <li><a href={href('/digital-signage-displays/interactive-displays/')}>{common.navigation.displayLinks.interactiveDisplays}</a></li>
-              <li><a href={href('/digital-signage-displays/electronic-shelf-labels/')}>{common.navigation.displayLinks.shelfLabels}</a></li>
             </ul>
           </div>
           <div class="footer__nav-col">
@@ -140,7 +142,7 @@ const facebookIcon = smFacebookRaw.replace('<svg ', '<svg class="footer__social-
               <li><a href={href('/use-cases/')}>{common.navigation.caseStudies}</a></li>
               <li><a href={href('/about/')}>{t.about}</a></li>
               <li><a href={href('/contact/')}>{t.contactLink}</a></li>
-              <li><a href={href('/faq/')}>{t.faq}</a></li>
+              <li><a href={href('/#faq')}>{t.faq}</a></li>
             </ul>
           </div>
         </nav>
@@ -313,7 +315,7 @@ const facebookIcon = smFacebookRaw.replace('<svg ', '<svg class="footer__social-
     display: block;
     overflow: hidden;
     border-radius: var(--radius);
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1151 / 768;
   }
 
   .footer__map-img {

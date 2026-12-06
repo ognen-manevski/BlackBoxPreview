@@ -6,7 +6,8 @@ import VideoStreamingProjectSpotlightSection from '../../sections/services/video
 import VideoStreamingCustomDevelopmentSection from '../../sections/services/video-streaming/VideoStreamingCustomDevelopmentSection.astro';
 import VideoStreamingAnyScreenSection from '../../sections/services/video-streaming/VideoStreamingAnyScreenSection.astro';
 import VideoStreamingConsultingSection from '../../sections/services/video-streaming/VideoStreamingConsultingSection.astro';
-import BookDemoSection from '../../sections/BookDemoSection.astro';
+import ContactSection from '../../sections/ContactSection.astro';
+import { homePageContent } from '../../../i18n/pages/home';
 import { videoStreamingContent } from '../../../i18n/pages/services/video-streaming.ts';
 import { getTranslations } from '../../../i18n/utils';
 import type { Lang } from '../../../i18n/types';
@@ -15,6 +16,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props;
 const c = getTranslations(videoStreamingContent, lang);
+const contact = getTranslations(homePageContent, lang).contact;
 ---
 
 <BaseLayout lang={lang} title={c.seo.title} description={c.seo.description} ogImage="thumbnails/services/Video-Streaming_OG-Link-Preview.jpg">
@@ -24,5 +26,5 @@ const c = getTranslations(videoStreamingContent, lang);
   <VideoStreamingProjectSpotlightSection content={c.projectSpotlight} />
   <VideoStreamingCustomDevelopmentSection content={c.customDevelopment} />
   <VideoStreamingAnyScreenSection content={c.hero} />
-  <BookDemoSection lang={lang} defaultService={c.demoService} />
+  <ContactSection content={contact} serviceInterest="Video Streaming Platform" />
 </BaseLayout>

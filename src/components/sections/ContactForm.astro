@@ -7,9 +7,10 @@ import { getLocaleFromUrl, getTranslations } from '../../i18n/utils';
 interface Props {
   content: HomePageContent['contact'];
   heading?: string;
+  serviceInterest?: string;
 }
 
-const { content, heading } = Astro.props;
+const { content, heading, serviceInterest } = Astro.props;
 const lang = getLocaleFromUrl(Astro.url);
 const demoTranslations = getTranslations(demoContent, lang);
 const interestGroups = demoTranslations.interestGroups;
@@ -24,6 +25,7 @@ const interestSummary = demoTranslations.compact.customize;
     interestGroups={interestGroups}
     interestSummary={interestSummary}
     lang={lang}
+    serviceInterest={serviceInterest}
   />
 </div>
 

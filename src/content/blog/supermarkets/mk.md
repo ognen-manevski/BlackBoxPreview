@@ -6,7 +6,7 @@ coverAlt: "Супермаркети — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-09-26
+publishedAt: 2026-09-26
 lang: mk
 translationKey: supermarkets
 draft: false

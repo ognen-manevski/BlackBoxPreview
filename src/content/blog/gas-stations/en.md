@@ -6,7 +6,7 @@ coverAlt: "Petrol Stations — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-12-20
+publishedAt: 2026-11-28
 lang: en
 translationKey: gas-stations
 draft: false

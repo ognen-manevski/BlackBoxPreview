@@ -6,7 +6,7 @@ coverAlt: "Здравствени установи — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-11-15
+publishedAt: 2026-11-15
 lang: mk
 translationKey: healthcare
 draft: false

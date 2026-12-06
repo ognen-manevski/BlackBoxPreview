@@ -15,7 +15,7 @@ import placeholderSvg from "../../../assets/vectors/illustrations/interactive/in
   class="interactive-display-viewer"
   data-interactive-display-viewer
 >
-  <canvas aria-label={content.ariaLabel} data-error-label={content.errorLabel} tabindex="0"></canvas>
+  <canvas aria-label={content.ariaLabel} data-error-label={content.errorLabel}></canvas>
   <div class="interactive-display-viewer__loading" data-model-loading>
     <div
       class="interactive-display-viewer__placeholder"
@@ -89,11 +89,6 @@ import placeholderSvg from "../../../assets/vectors/illustrations/interactive/in
     width: auto;
     height: 100%;
     max-width: 100%;
-  }
-
-  .interactive-display-viewer canvas:focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: -2px;
   }
 
   .interactive-display-viewer__status {

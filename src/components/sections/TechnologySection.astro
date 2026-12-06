@@ -54,13 +54,19 @@ const optimizedPoster = await getOptimizedImageUrl(orbDarkPoster, 1600);
   <div class="technology__bg" aria-hidden="true">
     <video
       class="technology__bg-video"
-      src={`${import.meta.env.BASE_URL}videos/bg-videos/orb.mp4`}
+      data-defer-video
       poster={optimizedPoster}
       autoplay
       muted
       loop
       playsinline
-      preload="metadata"></video>
+      preload="none">
+      <source
+        data-deferred-src={`${import.meta.env.BASE_URL}videos/bg-videos/orb.mp4`}
+        data-deferred-media="(min-width: 701px)"
+        type="video/mp4"
+      />
+    </video>
 
     <!-- Mobile: swap the video for a static poster (no video download/decode on mobile). -->
     <Picture

@@ -4,7 +4,7 @@ description: "Display rates, services, queue information and targeted campaigns 
 cover: "./cover.webp"
 coverAlt: "NeoSlide digital signage in a banking environment"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-05
 lang: en
 translationKey: banking-finance
 draft: false

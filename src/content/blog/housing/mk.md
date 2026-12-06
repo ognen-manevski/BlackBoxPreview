@@ -6,7 +6,7 @@ coverAlt: "Станбени објекти — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-10-04
+publishedAt: 2026-10-04
 lang: mk
 translationKey: housing
 draft: false

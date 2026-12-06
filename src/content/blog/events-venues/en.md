@@ -4,7 +4,7 @@ description: "Guide visitors with schedules, directions, live updates, sponsor c
 cover: "./cover.webp"
 coverAlt: "NeoSlide digital signage at an event venue"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-02
 lang: en
 translationKey: events-venues
 draft: false

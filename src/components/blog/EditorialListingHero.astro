@@ -21,8 +21,8 @@ const optimizedPoster = await getOptimizedImageUrl(darkPoster, 1600);
 
 <header class:list={['blog-page__header blog-page__hero', fullWidth && 'blog-page__hero--full-width']}>
   <div class="blog-page__hero-media" aria-hidden="true">
-    <video class="blog-page__hero-video blog-page__hero-video--dark" autoplay loop muted playsinline preload="metadata" poster={optimizedPoster}>
-      <source src={`${import.meta.env.BASE_URL}videos/gradients/dark/${videoFile}`} type="video/mp4" />
+    <video class="blog-page__hero-video blog-page__hero-video--dark" data-defer-video autoplay loop muted playsinline preload="none" poster={optimizedPoster}>
+      <source data-deferred-src={`${import.meta.env.BASE_URL}videos/gradients/dark/${videoFile}`} type="video/mp4" />
     </video>
   </div>
   <div class:list={['blog-page__hero-content', fullWidth && 'container']}>

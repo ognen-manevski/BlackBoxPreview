@@ -36,6 +36,7 @@ type ContactProps = {
   interestGroups: DemoContent['interestGroups'];
   interestSummary: string;
   lang: Lang;
+  serviceInterest?: string;
 };
 
 type Props = CompactDemoProps | FullDemoProps | ContactProps;
@@ -105,6 +106,11 @@ const fields: FormFields = variant === 'contact'
       };
 const interestName = variant === 'full-demo' ? 'solutions' : 'services';
 const interestSummary = variant === 'compact-demo' ? props.content.customize : props.interestSummary;
+const hiddenServiceInterest = variant === 'contact'
+  ? props.serviceInterest
+  : variant === 'compact-demo' && props.checkedValues?.length === 1
+    ? props.checkedValues[0]
+    : undefined;
 ---
 
 <form
@@ -147,12 +153,16 @@ const interestSummary = variant === 'compact-demo' ? props.content.customize : p
     </label>
   )}
 
-  <InterestSelectionDisclosure
-    groups={interestGroups}
-    name={interestName}
-    summary={interestSummary}
-    checkedValues={variant === 'compact-demo' ? props.checkedValues : undefined}
-  />
+  {hiddenServiceInterest ? (
+    <input type="hidden" name={interestName} value={hiddenServiceInterest}>
+  ) : (
+    <InterestSelectionDisclosure
+      groups={interestGroups}
+      name={interestName}
+      summary={interestSummary}
+      checkedValues={variant === 'compact-demo' ? props.checkedValues : undefined}
+    />
+  )}
 
   <label class={fieldClass}>
     <span>{fields.projectLabel}</span>

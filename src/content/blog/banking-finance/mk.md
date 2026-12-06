@@ -4,7 +4,7 @@ description: "Прикажувајте актуелни курсеви, инфо
 cover: "./cover.webp"
 coverAlt: "Дигитални екрани со NeoSlide во банка"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-05
 lang: mk
 translationKey: banking-finance
 draft: false

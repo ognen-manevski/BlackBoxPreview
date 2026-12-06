@@ -38,7 +38,6 @@ const logoTooltips = await Promise.all(
                 <li class="technology-card__logo-item">
                     <span
                         class="technology-card__logo-trigger"
-                        tabindex="0"
                         role="img"
                         aria-label={logo.alt}
                         aria-describedby={logo.id}
@@ -118,11 +117,6 @@ const logoTooltips = await Promise.all(
         width: 100%;
         height: 100%;
         border-radius: var(--radius);
-        outline: none;
-    }
-
-    .technology-card__logo-trigger:focus-visible {
-        box-shadow: 0 0 0 2px var(--color-brand);
     }
 
     .technology-card__logo {
@@ -160,8 +154,7 @@ const logoTooltips = await Promise.all(
         transform: translateY(0.25rem);
     }
 
-    .technology-card__logo-item:is(:hover, :focus-within)
-        .technology-card__tooltip {
+    .technology-card__logo-item:hover .technology-card__tooltip {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);

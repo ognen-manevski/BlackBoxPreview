@@ -6,7 +6,7 @@ coverAlt: "Казина и обложувалници — NeoSlide digital signa
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-11-01
+publishedAt: 2026-11-01
 lang: mk
 translationKey: betting
 draft: false

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BookDemoSection from '../../sections/BookDemoSection.astro';
+import ContactSection from '../../sections/ContactSection.astro';
 import DigitalSignageIndustrySolutionsSection from '../../sections/services/neoslide/DigitalSignageIndustrySolutionsSection.astro';
 import DigitalSignagePurchaseSection from '../../sections/services/neoslide/DigitalSignagePurchaseSection.astro';
 import TotemsHeroSection from '../../sections/digital-signage-displays/TotemsHeroSection.astro';
@@ -12,6 +12,7 @@ import ShelfLabelsHardwareDetailsSection from '../../sections/digital-signage-di
 import { digitalSignageContent } from '../../../i18n/pages/services/neoslide';
 import { shelfLabelsContent } from '../../../i18n/pages/digital-signage-displays/electronic-shelf-labels';
 import { interactiveDisplaysContent } from '../../../i18n/pages/digital-signage-displays/interactive-displays';
+import { homePageContent } from '../../../i18n/pages/home';
 import { totemsCorporateImage, totemsRetailImage, totemsShoppingCentresImage } from '../../../i18n/pages/data/industrySolutions';
 import interactiveDisplaysIllustration from '../../../assets/vectors/icons/interactive-displays/interactive-how-it-works-icons/how-it-works-interactive-displays-example.svg?raw';
 import wallMountedImage from '../../../assets/images/services/neoslide/interactive-displays/display-types/01-wall-mounted.jpg';
@@ -33,6 +34,7 @@ const { lang } = Astro.props;
 const content = getTranslations(interactiveDisplaysContent, lang);
 const signage = getTranslations(digitalSignageContent, lang);
 const shelfLabels = getTranslations(shelfLabelsContent, lang);
+const contact = getTranslations(homePageContent, lang).contact;
 const interactiveDisplaysIllustrationMarkup = Object.entries(content.howItWorks.illustrationText).reduce(
   (markup, [key, value]) => markup.replaceAll(`__${key}__`, value),
   interactiveDisplaysIllustration,
@@ -162,5 +164,5 @@ const interactiveDisplaysIndustryContent = {
     lang={lang}
     preserveSolutionOrderAndCopy
   />
-  <BookDemoSection lang={lang} defaultService={content.demoService} />
+  <ContactSection content={contact} serviceInterest="Interactive Displays" />
 </BaseLayout>

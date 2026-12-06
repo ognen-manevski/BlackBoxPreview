@@ -6,7 +6,7 @@ coverAlt: "Дигитален тотем во трговски центар"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2026-10-31
+publishedAt: 2026-12-06
 lang: mk
 translationKey: shopping-centres
 draft: false

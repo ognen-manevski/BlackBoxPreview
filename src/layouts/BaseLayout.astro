@@ -134,6 +134,10 @@ const resolvedOgImage = new URL(
   </script>
 
   <script>
+    import '../scripts/deferred-videos';
+  </script>
+
+  <script>
     if ('serviceWorker' in navigator) {
       const registerVideoCacheWorker = () => {
         navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {

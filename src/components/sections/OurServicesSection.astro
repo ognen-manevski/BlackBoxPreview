@@ -79,7 +79,7 @@ const services = content.items.map((item, index) => ({
                 width={getImageOutputWidth(service.image)}
                 sizes="(min-width: 64rem) 25vw, 100vw"
                 format="webp"
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading="lazy"
                 decoding="async"
               />
             </ProgressiveImage>
@@ -102,6 +102,9 @@ const services = content.items.map((item, index) => ({
                 <p class="services-card__description">{service.description}</p>
                 <a class="services-card__cta" href={getLocalizedPath(service.href, lang)}>
                   {content.learnMore}
+                  <span class="u-visually-hidden">
+                    {lang === 'mk' ? `за ${service.title}` : `about ${service.title}`}
+                  </span>
                   <ArrowForwardIcon />
                 </a>
               </div>

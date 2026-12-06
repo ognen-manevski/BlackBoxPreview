@@ -116,15 +116,27 @@
     </g>
   </g>
   <g>
-    <rect class="d-demo-chart" x="123.47368" y="252.33446" width="360" height="77.88078" rx="7.57895" ry="7.57895"/>
+    <rect class="d-demo-chart" x="1.5" y="252.33446" width="603.5" height="77.88078" rx="7.57895" ry="7.57895"/>
     <g>
-      <text class="j-demo-chart" x="204.43347" y="275.96599">Playlists &amp; Display Groups</text>
-      <text class="f-demo-chart" x="204.43359" y="296.39636">· Images</text>
-      <text class="f-demo-chart" x="204.43359" y="317.52841">· Video</text>
-      <text class="f-demo-chart" x="267.33886" y="296.39636">· Templates</text>
-      <text class="f-demo-chart" x="267.33886" y="317.52841">· Weather</text>
+      <text class="j-demo-chart" x="83" y="275.96599">Playlists &amp; Display Groups</text>
+      <g data-bullet-column="1" transform="translate(83 0)">
+        <text class="f-demo-chart" x="0" y="296.39636">· Images</text>
+        <text class="f-demo-chart" x="0" y="317.52841">· Video</text>
+      </g>
+      <g data-bullet-column="2" transform="translate(182.1 0)">
+        <text class="f-demo-chart" x="0" y="296.39636">· Weather</text>
+        <text class="f-demo-chart" x="0" y="317.52841">· URL</text>
+      </g>
+      <g data-bullet-column="3" transform="translate(286.3 0)">
+        <text class="f-demo-chart" x="0" y="296.39636">· YouTube video</text>
+        <text class="f-demo-chart" x="0" y="317.52841">· Clock</text>
+      </g>
+      <g data-bullet-column="4" transform="translate(427.3 0)">
+        <text class="f-demo-chart" x="0" y="296.39636">· Custom integration screens</text>
+        <text class="f-demo-chart" x="0" y="317.52841">· Arrivals &amp; Departures</text>
+      </g>
     </g>
-    <g>
+    <g transform="translate(-121.91663 0)">
       <rect class="ico-border" x="134.91663" y="264.14309" width="54.26352" height="54.26352" rx="4" ry="4"/>
       <g>
         <rect class="e-demo-chart" x="143.83976" y="283.81051" width="28.42105" height="22.92632"/>

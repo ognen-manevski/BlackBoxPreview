@@ -17,7 +17,7 @@ interface Props { content: HomePageContent['hero']; lang: Lang; }
 const { content, lang } = Astro.props;
 const slides = [
   { image: neoslideTransparent, href: '/services/neoslide/' },
-  { image: shelfLabelsTransparent, href: '/digital-signage-displays/electronic-shelf-labels/' },
+  { image: shelfLabelsTransparent, href: '/services/electronic-shelf-labels/' },
   { image: videoStreamingTransparent, href: '/services/video-streaming/' },
   { image: softwareDevelopmentTransparent, href: '/services/software-development/' },
 ];
@@ -29,12 +29,14 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
   <div class="hero__background" aria-hidden="true">
     <video
       class="hero__bg-video"
-      src={`${import.meta.env.BASE_URL}videos/gradients/dark/base-gradient-2.mp4`}
+      data-defer-video
+      data-deferred-src={`${import.meta.env.BASE_URL}videos/gradients/dark/base-gradient-2.mp4`}
       poster={optimizedBackgroundPoster}
       autoplay
       muted
       loop
       playsinline
+      preload="none"
     ></video>
   </div>
 
@@ -115,7 +117,6 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
             {slides.map((slide, i) => (
               <li
                 class="carousel__card"
-                role="group"
                 aria-roledescription={content.slideRole}
                 aria-label={slideAriaLabel(i, content.slides[i])}
                 data-card
@@ -126,7 +127,7 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
                   </ProgressiveImage>
                 </div>
                 <div class="carousel__field-title-row">
-                  <h3 class="carousel__slide-title">{content.slides[i]}</h3>
+                  <h2 class="carousel__slide-title">{content.slides[i]}</h2>
                   <ArrowButton class="carousel__field-cta" href={getLocalizedPath(slide.href, lang)} variant="primary" size="sm">{content.secondaryCta}</ArrowButton>
                 </div>
                 <div class="blur-bg"></div>
@@ -325,7 +326,7 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
     }
 
     .hero__content {
-      justify-content: space-between;
+      gap: clamp(1.25rem, 3dvh, 1.75rem);
     }
 
     .hero__showcase {
@@ -374,7 +375,7 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
   }
 
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .hero__inner {
       gap: var(--sp-6);
     }
@@ -440,6 +441,10 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
 
   .carousel__viewport:active {
     cursor: grabbing;
+  }
+
+  .carousel__viewport.is-dragging .carousel__card {
+    transition: none;
   }
 
   /* All cards share one grid cell so the stack takes the tallest card's height. */
@@ -881,7 +886,7 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
       const scale = Math.min(
         availableWidth / probeBounds.width,
         availableHeight / probeBounds.height,
-      ) * Math.min(1, window.innerHeight / 930);
+      );
 
       if (Number.isFinite(scale) && scale > 0) {
         headline.style.setProperty(
@@ -915,6 +920,7 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
     let startX = 0;
     let dragDiff = 0;
     let dragging = false;
+    let dragAdjacent: HTMLElement | null = null;
 
     function render() {
       cards.forEach((card, i) => {
@@ -923,7 +929,11 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
         const pos = offset === 0 ? "0" : offset === 1 ? "next" : offset === -1 ? "prev" : "hidden";
         card.dataset.pos = pos;
         // Only the active card is reachable by keyboard / assistive tech.
-        card.toggleAttribute("aria-hidden", pos !== "0");
+        if (pos === "0") {
+          card.removeAttribute("aria-hidden");
+        } else {
+          card.setAttribute("aria-hidden", "true");
+        }
         card.querySelectorAll("a").forEach((a) => {
           a.tabIndex = pos === "0" ? 0 : -1;
         });
@@ -983,28 +993,70 @@ const optimizedBackgroundPoster = await getOptimizedImageUrl(bgGradient2DarkPost
     viewport.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       if (e.target instanceof Element && e.target.closest("a")) return;
+      if (dragging) return;
       dragging = true;
       startX = e.clientX;
       dragDiff = 0;
+      viewport.classList.add("is-dragging");
       viewport.setPointerCapture(e.pointerId);
       pauseAutoplay();
     });
 
     viewport.addEventListener("pointermove", (e) => {
-      if (dragging) dragDiff = e.clientX - startX;
+      if (!dragging) return;
+      const activeCard = cards[current];
+      if (!activeCard) return;
+      const cardWidth = activeCard.offsetWidth;
+      const pointerDiff = e.clientX - startX;
+      const resistanceStart = cardWidth * 0.2;
+      const maxCardDistance = cardWidth * 0.3;
+      const maxPointerDistance = cardWidth * 0.4;
+      const rawDistance = Math.min(Math.abs(pointerDiff), maxPointerDistance);
+      let dragDistance = rawDistance;
+      if (rawDistance > resistanceStart) {
+        const resistanceRange = (rawDistance - resistanceStart) / (maxPointerDistance - resistanceStart);
+        const logarithmicProgress = Math.log1p(2.5 * resistanceRange) / Math.log1p(2.5);
+        dragDistance = resistanceStart + (maxCardDistance - resistanceStart) * logarithmicProgress;
+      }
+      dragDiff = Math.sign(pointerDiff) * dragDistance;
+      const opacityProgress = Math.max(
+        0,
+        Math.min(1, (dragDistance - resistanceStart) / (maxCardDistance - resistanceStart)),
+      );
+      activeCard.style.transform = `translateX(${dragDiff}px)`;
+      if (opacityProgress === 0) {
+        activeCard.style.removeProperty("opacity");
+        dragAdjacent?.style.removeProperty("opacity");
+        dragAdjacent = null;
+        return;
+      }
+      const direction = dragDiff < 0 ? 1 : -1;
+      const adjacent = cards[(current + direction + total) % total];
+      if (!adjacent) return;
+      if (dragAdjacent && dragAdjacent !== adjacent) {
+        dragAdjacent.style.removeProperty("opacity");
+      }
+      dragAdjacent = adjacent;
+      activeCard.style.opacity = String(1 - opacityProgress * 0.65);
+      adjacent.style.opacity = String(0.35 + opacityProgress * 0.65);
     });
 
-    const finishDrag = () => {
+    const finishDrag = (shouldCommit: boolean) => {
       if (!dragging) return;
       dragging = false;
-      const threshold = viewport.offsetWidth * 0.12;
-      if (dragDiff < -threshold) goTo(current + 1);
-      else if (dragDiff > threshold) goTo(current - 1);
+      const threshold = (cards[current]?.offsetWidth ?? viewport.offsetWidth) * 0.06;
+      cards[current]?.style.removeProperty("transform");
+      cards[current]?.style.removeProperty("opacity");
+      dragAdjacent?.style.removeProperty("opacity");
+      dragAdjacent = null;
+      viewport.classList.remove("is-dragging");
+      if (shouldCommit && dragDiff < -threshold) goTo(current + 1);
+      else if (shouldCommit && dragDiff > threshold) goTo(current - 1);
       startAutoplay();
     };
 
-    viewport.addEventListener("pointerup", finishDrag);
-    viewport.addEventListener("pointercancel", finishDrag);
+    viewport.addEventListener("pointerup", () => finishDrag(true));
+    viewport.addEventListener("pointercancel", () => finishDrag(false));
 
     viewport.addEventListener("mouseenter", pauseAutoplay);
     viewport.addEventListener("mouseleave", () => {

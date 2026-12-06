@@ -4,7 +4,7 @@ description: "Share schedules, campus news, events, wayfinding and urgent announ
 cover: "./cover.webp"
 coverAlt: "NeoSlide digital signage in an educational facility"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-12-03
 lang: en
 translationKey: education
 draft: false

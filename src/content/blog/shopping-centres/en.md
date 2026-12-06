@@ -6,7 +6,7 @@ coverAlt: "Digital signage display in a retail shopping environment"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2026-10-31
+publishedAt: 2026-12-06
 lang: en
 translationKey: shopping-centres
 draft: false

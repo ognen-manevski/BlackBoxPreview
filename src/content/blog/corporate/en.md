@@ -6,7 +6,7 @@ coverAlt: "NeoSlide digital signage in a corporate office"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2026-08-19
+publishedAt: 2026-12-04
 lang: en
 translationKey: corporate
 draft: false

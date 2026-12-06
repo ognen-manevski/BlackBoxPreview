@@ -7,7 +7,7 @@ If you do not agree with these Terms, you should discontinue use of the website.
 This website is operated by:
 
 Black Box Solutions LTD Skopje  
-Address: St. Klenoec 61/10, 1000 Skopje, North Macedonia  
+Address: St. Petar Pop Arsov 13, 1000 Skopje, N. Macedonia  
 Email: contact@blackboxsolutions.mk  
 Phone: +389 75 444 908
 
@@ -105,6 +105,6 @@ Any dispute shall be handled by the competent courts in accordance with applicab
 Questions regarding this website or these Terms may be sent to:
 
 Black Box Solutions LTD Skopje  
-Address: St. Klenoec 61/10, 1000 Skopje, North Macedonia  
+Address: St. Petar Pop Arsov 13, 1000 Skopje, N. Macedonia  
 Email: contact@blackboxsolutions.mk  
 Phone: +389 75 444 908

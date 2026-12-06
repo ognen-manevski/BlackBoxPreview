@@ -2,7 +2,8 @@
 import adminVideoThumbnail from "../../../../assets/images/services/neoslide/admin-video/NS_THUMBNAIL.jpg";
 import { getOptimizedImageUrl } from "../../../../utils/images";
 import type { DigitalSignageContent } from '../../../../i18n/pages/services/neoslide.ts';
-interface Props { content: DigitalSignageContent['dashboard'] } const { content } = Astro.props;
+import type { Lang } from "../../../../i18n/types";
+interface Props { content: DigitalSignageContent['dashboard']; lang: Lang } const { content, lang } = Astro.props;
 const optimizedPoster = await getOptimizedImageUrl(adminVideoThumbnail, 1200);
 ---
 
@@ -65,7 +66,22 @@ const optimizedPoster = await getOptimizedImageUrl(adminVideoThumbnail, 1200);
                             poster={optimizedPoster}
                             aria-label={content.videoAriaLabel}
                             src={`${import.meta.env.BASE_URL}videos/digital-signage/admin-video/NS_ADMIN_VIDEO.mp4`}
+                            muted={false}
                         >
+                            <track
+                                kind="captions"
+                                src={`${import.meta.env.BASE_URL}videos/digital-signage/admin-video/neoslide-en.vtt`}
+                                srclang="en"
+                                label="English"
+                                default={lang === "en"}
+                            />
+                            <track
+                                kind="captions"
+                                src={`${import.meta.env.BASE_URL}videos/digital-signage/admin-video/neoslide-mk.vtt`}
+                                srclang="mk"
+                                label="Македонски"
+                                default={lang === "mk"}
+                            />
                         </video>
                     </div>
                     <p class="ds-dashboard__play-error" data-ds-dashboard-play-error role="status" hidden>
@@ -178,6 +194,9 @@ const optimizedPoster = await getOptimizedImageUrl(adminVideoThumbnail, 1200);
             const onPlayClick = async (): Promise<void> => {
                 playError.hidden = true;
                 explainerVideo.muted = false;
+                if (explainerVideo.volume === 0) {
+                    explainerVideo.volume = 1;
+                }
 
                 try {
                     await explainerVideo.play();
@@ -393,6 +412,10 @@ const optimizedPoster = await getOptimizedImageUrl(adminVideoThumbnail, 1200);
         object-fit: cover;
         opacity: 0;
         pointer-events: none;
+    }
+
+    :global(.ds-dashboard__explainer-video::cue) {
+        line-height: 1.5;
     }
 
     .ds-dashboard__play-error {

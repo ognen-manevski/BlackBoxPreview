@@ -6,7 +6,7 @@ coverAlt: "Дигитални екрани со NeoSlide во канцелари
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2026-08-19
+publishedAt: 2026-12-04
 lang: mk
 translationKey: corporate
 draft: false

@@ -4,7 +4,7 @@ description: "Power sports halls and venues with live scoring displays, perimete
 cover: "./cover.webp"
 coverAlt: "NeoSlide digital signage in a sports venue"
 tags: ["Digital Signage", "NeoSlide"]
-publishedAt: 2026-08-19
+publishedAt: 2026-11-30
 lang: en
 translationKey: sports-events
 draft: false

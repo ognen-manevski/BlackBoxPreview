@@ -6,7 +6,7 @@ coverAlt: "Автосалони — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-11-29
+publishedAt: 2026-11-29
 lang: mk
 translationKey: autosalons
 draft: false

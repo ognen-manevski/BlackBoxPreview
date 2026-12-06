@@ -6,7 +6,7 @@ coverAlt: "Бензински станици — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-12-20
+publishedAt: 2026-11-28
 lang: mk
 translationKey: gas-stations
 draft: false

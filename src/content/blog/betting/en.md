@@ -6,7 +6,7 @@ coverAlt: "Betting/Gambling — NeoSlide digital signage"
 tags:
   - "Digital Signage"
   - "NeoSlide"
-publishedAt: 2020-11-01
+publishedAt: 2026-11-01
 lang: en
 translationKey: betting
 draft: false

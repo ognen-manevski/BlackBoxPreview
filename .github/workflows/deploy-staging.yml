@@ -18,6 +18,8 @@ jobs:
     name: Build staging site
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: PUBLIC_COOKIEBOT_CBID
     steps:
       - name: Require master for manual deployments
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/master'
@@ -41,6 +43,9 @@ jobs:
 
       - name: Build staging site
         run: npm run build:staging
+        env:
+          PUBLIC_COOKIEBOT_CBID: ${{ vars.PUBLIC_COOKIEBOT_CBID }}
+          PUBLIC_COOKIEBOT_REQUIRED: ${{ vars.PUBLIC_COOKIEBOT_REQUIRED }}
 
       - name: Write build commit SHA
         run: printf '%s\n' "$GITHUB_SHA" > dist/version.txt

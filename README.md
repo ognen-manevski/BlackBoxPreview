@@ -63,7 +63,7 @@ Add these secrets to the GitHub **`staging` environment** before the first deplo
 - `FTP_USERNAME`
 - `FTP_PASSWORD`
 
-The build job does not receive the staging environment or its credentials.
+The build job uses the separate GitHub environment named `PUBLIC_COOKIEBOT_CBID` for the `PUBLIC_COOKIEBOT_CBID` and `PUBLIC_COOKIEBOT_REQUIRED` variables. It does not receive the `staging` environment or its FTP credentials.
 
 ## 👀 Want to learn more?
 

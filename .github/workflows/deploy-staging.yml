@@ -1,0 +1,146 @@
+name: Deploy MKhost staging
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mkhost-staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build staging site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require main for manual deployments
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Manual staging deployments must be started from main."
+          exit 1
+
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build staging site
+        run: npm run build:staging
+
+      - name: Write build commit SHA
+        run: printf '%s\n' "$GITHUB_SHA" > dist/version.txt
+
+      - name: Upload static site artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staging-dist
+          path: ./dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Upload staging site
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: staging
+      url: https://blackboxsolutions.mk/staging/
+    steps:
+      - name: Download static site artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staging-dist
+          path: ./dist/
+
+      - name: Deploy over strict explicit FTPS
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          port: 21
+          local-dir: ./dist/
+          server-dir: /
+          state-name: .ftp-deploy-sync-state.json
+          dangerous-clean-slate: false
+          log-level: minimal
+
+      - name: Verify deployed commit SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          version_url="https://blackboxsolutions.mk/staging/version.txt?commit=${GITHUB_SHA}"
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+
+          for attempt in {1..5}; do
+            if status="$(curl \
+              --fail \
+              --show-error \
+              --silent \
+              --location \
+              --header 'Cache-Control: no-cache' \
+              --max-time 30 \
+              --output "$response_file" \
+              --write-out '%{http_code}' \
+              "$version_url")"; then
+              deployed_sha="$(tr -d '\r\n' < "$response_file")"
+              if [[ "$status" == "200" && "$deployed_sha" == "$GITHUB_SHA" ]]; then
+                echo "Deployed version matches commit $GITHUB_SHA."
+                exit 0
+              fi
+            fi
+
+            echo "::warning::Deployed version does not match $GITHUB_SHA (attempt $attempt/5)."
+            sleep 5
+          done
+
+          echo "::error::Staging version verification failed; expected $GITHUB_SHA."
+          exit 1
+
+      - name: Verify staging homepage
+        shell: bash
+        run: |
+          set -euo pipefail
+          homepage="https://blackboxsolutions.mk/staging/"
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+
+          status="$(curl \
+            --fail \
+            --show-error \
+            --silent \
+            --location \
+            --retry 5 \
+            --retry-connrefused \
+            --retry-delay 3 \
+            --max-time 30 \
+            --output "$response_file" \
+            --write-out '%{http_code}' \
+            "$homepage")"
+
+          if [[ "$status" != "200" ]] || ! grep -qi '<!doctype html' "$response_file"; then
+            echo "::error::Staging homepage verification failed (HTTP $status or invalid HTML)."
+            exit 1
+          fi
+
+          echo "Staging homepage returned HTTP 200 with an HTML document."

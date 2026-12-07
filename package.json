@@ -7,8 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev --host",
-    "build": "astro build",
-    "build:github": "set DEPLOY_TARGET=github&& astro build",
+    "build": "node scripts/build-target.mjs",
+    "build:github": "node scripts/build-target.mjs github",
+    "build:staging": "node scripts/build-target.mjs staging",
+    "build:production": "node scripts/build-target.mjs production",
     "preview": "astro preview",
     "astro": "astro"
   },

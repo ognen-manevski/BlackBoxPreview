@@ -4,10 +4,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkInlineEditorialImage } from './scripts/remark-inline-editorial-image.mjs';
+import { getDeploymentTarget } from './deployment-targets.mjs';
 
-const isGitHubPages = process.env.DEPLOY_TARGET === "github";
-const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'BlackBoxPreview';
-const basePath = isGitHubPages ? `/${repoName}` : '';
+const deployment = getDeploymentTarget(process.env.DEPLOY_TARGET);
+const basePath = deployment.base.replace(/\/$/, '');
 const legacyProductRoutes = new Set([
   '/digital-signage',
   '/shelf-labels',
@@ -21,9 +21,7 @@ const legacyProductRoutes = new Set([
 
 // https://astro.build/config
 export default defineConfig({
-  site: isGitHubPages
-    ? "https://ognen-manevski.github.io"
-    : "https://blackboxsolutions.mk",
+  site: deployment.site,
 
   i18n: {
     locales: ["en", "mk"],
@@ -34,9 +32,7 @@ export default defineConfig({
     },
   },
 
-  base: isGitHubPages
-    ? `/${repoName}/`
-    : "/",
+  base: deployment.base,
 
   integrations: [
     sitemap({

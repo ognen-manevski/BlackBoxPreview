@@ -385,9 +385,20 @@ const isActive = (path: string) => {
     color: var(--text-primary);
   }
 
-  .navbar__brand:hover {
-    color: var(--color-brand);
-    transition: none;
+  @keyframes navbar-logo-aurora-sweep {
+    0%,
+    100% {
+      transform: translate(-60px, 15px);
+    }
+
+    50% {
+      transform: translate(60px, -15px);
+    }
+  }
+
+  #navbar-logo-horizontal-aurora-gradient {
+    animation: navbar-logo-aurora-sweep 15s ease-in-out infinite;
+    transform-box: fill-box;
   }
 
   .navbar__logo {
@@ -399,6 +410,17 @@ const isActive = (path: string) => {
     fill: currentColor;
     max-width: none;
     flex-shrink: 0;
+  }
+
+  .navbar__brand:is(:hover, :focus-visible) .navbar__logo .navbar-logo-horizontal__shape {
+    fill: url("#navbar-logo-horizontal-aurora-gradient");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #navbar-logo-horizontal-aurora-gradient {
+      animation: none;
+      transform: none;
+    }
   }
 
   /* ---- Nav links ---- */

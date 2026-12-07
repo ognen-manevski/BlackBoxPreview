@@ -55,7 +55,7 @@ GitHub Preview and staging builds include `noindex, nofollow`. Local development
 
 ### Automated MKhost staging deployment
 
-The [staging deployment workflow](.github/workflows/deploy-staging.yml) deploys on pushes to `main`; manual runs must also use the `main` branch. It builds with Node.js 22, writes the commit SHA to `dist/version.txt`, then uploads only `dist/` through explicit FTPS to the account's staging-root directory. The FTP action uses strict certificate validation and incremental state tracking; it does not clean the remote directory, so unrelated server files are preserved. Deployments are serialized, and the workflow verifies the deployed SHA at `/staging/version.txt` and checks the staging homepage after upload.
+The [staging deployment workflow](.github/workflows/deploy-staging.yml) deploys on pushes to `master`; manual runs must also use the `master` branch. It builds with Node.js 22, writes the commit SHA to `dist/version.txt`, then uploads only `dist/` through explicit FTPS to the account's staging-root directory. The FTP action uses strict certificate validation and incremental state tracking; it does not clean the remote directory, so unrelated server files are preserved. Deployments are serialized, and the workflow verifies the deployed SHA at `/staging/version.txt` and checks the staging homepage after upload.
 
 Add these secrets to the GitHub **`staging` environment** before the first deployment:
 

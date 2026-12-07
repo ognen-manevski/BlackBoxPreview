@@ -3,7 +3,7 @@ name: Deploy MKhost staging
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Require main for manual deployments
-        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+      - name: Require master for manual deployments
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/master'
         run: |
-          echo "::error::Manual staging deployments must be started from main."
+          echo "::error::Manual staging deployments must be started from master."
           exit 1
 
       - name: Check out source
@@ -56,7 +56,7 @@ jobs:
   deploy:
     name: Upload staging site
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:

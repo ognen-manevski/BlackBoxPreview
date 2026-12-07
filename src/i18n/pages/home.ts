@@ -3,7 +3,7 @@ import { englishTechnologyGridContent, macedonianTechnologyGridContent } from '.
 
 export const englishHomeContent = {
   seo: {
-    title: 'BlackBox Solutions — Custom Software & Digital Products',
+    title: 'BlackBox Solutions - Custom Software & Digital Products',
     description: 'BlackBox Solutions builds custom software, digital signage platforms, electronic shelf labels, and live video streaming tools for modern businesses.',
   },
   hero: {
@@ -18,6 +18,7 @@ export const englishHomeContent = {
     slides: ["NeoSlide – Digital Signage", 'Electronic Shelf Labels', 'Video Streaming', "Software Development"],
   },
   about: {
+    seoTitle: 'About Us',
     label: 'About BlackBox', heading: "Built around the way your business works.",
     whoWeAreEyebrow: 'WHO WE ARE', whoWeAreHeading: 'Software expertise with a practical focus.',
     whoWeAreCopy1: 'BlackBox Solutions develops software and delivers digital systems that help businesses manage their daily operations. Our work includes digital signage, electronic shelf labels, video streaming platforms, and custom applications built around specific business requirements.',
@@ -104,6 +105,7 @@ export const macedonianHomeContent = {
     slides: ["NeoSlide – Екрански системи", "Електронски етикети", "Видео стриминг", "Развој на софтвер"],
   },
   about: {
+    seoTitle: 'За нас',
     label: "ЗА BLACKBOX", heading: "Решенија создадени според начинот на кој работите.",
     whoWeAreEyebrow: 'Кои сме ние', whoWeAreHeading: 'Софтверско знаење со практична примена.',
     whoWeAreCopy1: 'BlackBox Solutions развива софтвер и имплементира дигитални системи што го олеснуваат секојдневното работење на компаниите. Нудиме решенија за дигитални екрани и електронски ценовници, платформи за видео стриминг и апликации изработени според конкретните потреби на бизнисот.',

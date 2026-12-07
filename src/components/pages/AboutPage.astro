@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const content = getTranslations(homePageContent, lang);
 ---
 
-<BaseLayout lang={lang} title={content.about.heading} description={content.about.copy}>
+<BaseLayout lang={lang} title={content.about.seoTitle} description={content.about.copy}>
   <PageHero
     class={lang === 'mk' ? 'about-page-hero about-page-hero--mk' : 'about-page-hero'}
     eyebrow={content.about.heroEyebrow}
